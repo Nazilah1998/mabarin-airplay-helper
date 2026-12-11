@@ -1,0 +1,18 @@
+Mabarin AirPlay Helper (`mabarin-airplay`)
+Third-Party & Modification Notices
+
+1. shairplay-rust (`vendor/shairplay`)
+   Upstream Project : https://github.com/metaneutrons/shairplay-rust
+   License          : LGPL-3.0-or-later (with `src/raop/config.rs` under GPL-3.0-only)
+   Full Texts       : `LICENSE` (GNU GPL v3.0) and `vendor/shairplay/LICENSE` (GNU LGPL v3.0)
+
+   Modifications applied by PT Mabarin Teknologi Interaktif for screen-mirroring reliability:
+   - `src/raop/config.rs`: Set portrait/landscape virtual display envelope (`1920x1920`).
+   - `src/raop/video_stream.rs`: Disabled idle 30s header timeout while keeping payload stall timeout and `TCP_NODELAY`.
+   - `src/raop/rtsp.rs`: Preserved mirroring RTSP session on audio/RC-only (`96`/`103`/`130`) `TEARDOWN` requests.
+   - `src/raop/handlers_ap1.rs`, `handlers_ap2.rs`, `connection.rs`, `buffer.rs`, `rtp.rs`:
+     Added timing remote port handling, `overscanned: false`, shared key fallback, `no_resend` tuning,
+     and external FFmpeg `AAC-ELD` (`ct=8`) / `AAC-LC` (`ct=4`) Matroska pipe decoding (`src/codec/aac_eld_pipe.rs`).
+
+2. External Runtime Tool
+   - `ffmpeg` (invoked as a separate OS subprocess via `PATH` when decoding `AAC-ELD`/`AAC-LC` mirroring audio).
